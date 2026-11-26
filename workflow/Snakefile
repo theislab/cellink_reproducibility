@@ -1,0 +1,16 @@
+configfile: "workflow/config.yaml"
+
+
+include: "rules/common.smk"
+include: "rules/core.smk"
+include: "rules/vignette.smk"
+include: "rules/traitgym_scooby.smk"
+include: "rules/hca.smk"
+include: "rules/benchmark.smk"
+include: "rules/entry_points.smk"
+include: "rules/figures.smk"
+
+
+rule all:
+    input:
+        "data/paper_figures/done.flag",

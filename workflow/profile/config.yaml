@@ -1,0 +1,16 @@
+executor: cluster-generic
+cluster-generic-submit-cmd: "workflow/profile/lsf_submit.sh {resources.queue} {threads} {resources.mem_mb} {resources.runtime} {rule} {resources.select}"
+cluster-generic-status-cmd: "/lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/la17/cellink_analysis/cellink_paper_data/snakemake_venv/bin/python workflow/profile/lsf_status.py"
+cluster-generic-cancel-cmd: "bkill"
+jobs: 150
+latency-wait: 120
+restart-times: 1
+keep-going: true
+ri: true
+printshellcmds: true
+max-status-checks-per-second: 2
+default-resources:
+  - queue="normal"
+  - mem_mb=8000
+  - runtime=600
+  - select="none"

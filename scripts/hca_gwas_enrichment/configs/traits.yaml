@@ -1,0 +1,4 @@
+organoid:
+  - {short: IBD, gwas_id: GCST004131, n_samples: 59957, note: "de Lange 2017 IIBDGC combined IBD"}
+  - {short: CrohnsDisease, gwas_id: GCST004132, n_samples: 40266, note: "de Lange 2017 CD-specific accession"}
+  - {short: NAFLD, gwas_id: GCST90011885, n_samples: 19264, note: "Anstee 2020 NAFLD, negative control"}

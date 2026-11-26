@@ -1,0 +1,15 @@
+atlases:
+  heoca_endoderm:
+    category: organoid
+    h5ad: Organoid/Human_Endoderm-derived_Organoid_Cell_Atlas__HEOCA__v1_0/human_endoderm_organoid_cell_atlas.h5ad
+    species: human
+    cell_type_col: cell_type
+    cell_type_col_fine: level_2
+    condition_col: disease
+    counts_source: raw
+    approx_n_cells: 806646
+    max_cells_per_celltype: 30000
+
+defaults:
+  max_cells_per_celltype: 30000
+  min_cells_per_celltype: 50   

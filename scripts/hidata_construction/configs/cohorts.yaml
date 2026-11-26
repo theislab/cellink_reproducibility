@@ -1,0 +1,114 @@
+ukb:
+  label: "UK Biobank (European)"
+  ancestry: EUR
+  build: GRCh38
+  genotype:
+    common:            # MAF >= 1%, dense storage
+      pgen_prefix: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/genotypes/UKB/pgen/maf0.01/hard_calls_all/GRCh38_ukb_processed_autosomes
+      sparse: false
+    rare:               # MAC >= 1, sparse storage (burden/SKAT input)
+      pgen_prefix: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/genotypes/UKB/pgen/mac1/hard_calls_all/GRCh38_ukb_processed_autosomes
+      sparse: true
+  genetic_pcs: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/genotypes/UKB/genotype_PCs/ukb_cardinal.PCs.eigenvec
+  sample2genotype:
+    path: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/freeze3/eQTL_input/sample2genotype-UKB.tsv
+    donor_col: donor_uid
+    genotype_col: IID
+  pseudobulk_dir: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/freeze3/pseudobulk/celltype_2/ukb-qced-cells
+  celltype_list: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/freeze3/eQTL_input/celltype_2.list
+  # single-cell (not pseudobulk) counts, for LIVI. 158GB, always subset by celltype_2 before loading.
+  singlecell_counts_h5ad: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/freeze3/merged_h5ad/ukb-ContaminationFree-noDoublets-annotated-QCed-counts.h5ad
+  singlecell_celltype_col: celltype_2
+  # h5ad's own donor_id is a local per-pool VIREO index, not globally unique; donor_uid_tpd is the real ID.
+  singlecell_donor_col: donor_uid_tpd
+
+# ukb, filtered to PANE-confirmed Europeans only, matching the Cardinal flagship analysis population.
+ukb_european:
+  label: "UK Biobank (confirmed European, PANE-filtered)"
+  ancestry: EUR
+  build: GRCh38
+  genotype:
+    common:
+      pgen_prefix: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/genotypes/UKB/pgen/maf0.01/hard_calls_all/GRCh38_ukb_processed_autosomes
+      sparse: false
+    rare:
+      pgen_prefix: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/genotypes/UKB/pgen/mac1/hard_calls_all/GRCh38_ukb_processed_autosomes
+      sparse: true
+  genetic_pcs: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/genotypes/UKB/genotype_PCs/ukb_cardinal.PCs.eigenvec
+  sample2genotype:
+    path: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/la17/cellink_analysis/qtl_section/configs/ancestry_stratified/sample2genotype-UKB-European.tsv
+    donor_col: donor_uid
+    genotype_col: IID
+  pseudobulk_dir: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/freeze3/pseudobulk/celltype_2/ukb-qced-cells
+  celltype_list: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/freeze3/eQTL_input/celltype_2.list
+  singlecell_counts_h5ad: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/freeze3/merged_h5ad/ukb-ContaminationFree-noDoublets-annotated-QCed-counts.h5ad
+  singlecell_celltype_col: celltype_2
+  singlecell_donor_col: donor_uid_tpd
+
+gh:
+  label: "Genes & Health (British Pakistani/Bangladeshi)"
+  ancestry: SAS
+  build: GRCh38
+  genotype:
+    common:
+      pgen_prefix: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/genotypes/GH/pgen/maf0.01/hard_calls_all/GRCh38_gh_processed_autosomes
+      sparse: false
+    rare:
+      pgen_prefix: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/genotypes/GH/pgen/mac1/hard_calls_all/GRCh38_gh_processed_autosomes
+      sparse: true
+  genetic_pcs: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/genotypes/GH/genotype_PCs/gh_cardinal.PCs.eigenvec
+  sample2genotype:
+    path: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/freeze3/eQTL_input/sample2genotype-GH.tsv
+    donor_col: RNA
+    genotype_col: Genotype
+  pseudobulk_dir: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/freeze3/pseudobulk/celltype_2/gh-qced-cells
+  celltype_list: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/freeze3/eQTL_input/celltype_2.list
+  singlecell_counts_h5ad: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/freeze3/merged_h5ad/gh-ContaminationFree-noDoublets-annotated-QCed-counts.h5ad
+  singlecell_celltype_col: celltype_2
+  # h5ad's own donor_id is a local per-pool VIREO index, not globally unique; donor_uid_tpd is the real ID.
+  singlecell_donor_col: donor_uid_tpd
+
+# gh, split into its two ancestry sub-cohorts, matching flagship's British Pakistani / British Bangladeshi grouping.
+gh_pakistani:
+  label: "Genes & Health (British Pakistani)"
+  ancestry: SAS
+  build: GRCh38
+  genotype:
+    common:
+      pgen_prefix: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/genotypes/GH/pgen/maf0.01/hard_calls_all/GRCh38_gh_processed_autosomes
+      sparse: false
+    rare:
+      pgen_prefix: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/genotypes/GH/pgen/mac1/hard_calls_all/GRCh38_gh_processed_autosomes
+      sparse: true
+  genetic_pcs: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/genotypes/GH/genotype_PCs/gh_cardinal.PCs.eigenvec
+  sample2genotype:
+    path: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/freeze3/eQTL_input/sample2genotype-Pakistani.tsv
+    donor_col: RNA
+    genotype_col: Genotype
+  pseudobulk_dir: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/freeze3/pseudobulk/celltype_2/gh-qced-cells
+  celltype_list: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/freeze3/eQTL_input/celltype_2.list
+  singlecell_counts_h5ad: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/freeze3/merged_h5ad/gh-ContaminationFree-noDoublets-annotated-QCed-counts.h5ad
+  singlecell_celltype_col: celltype_2
+  singlecell_donor_col: donor_uid_tpd
+
+gh_bangladeshi:
+  label: "Genes & Health (British Bangladeshi)"
+  ancestry: SAS
+  build: GRCh38
+  genotype:
+    common:
+      pgen_prefix: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/genotypes/GH/pgen/maf0.01/hard_calls_all/GRCh38_gh_processed_autosomes
+      sparse: false
+    rare:
+      pgen_prefix: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/genotypes/GH/pgen/mac1/hard_calls_all/GRCh38_gh_processed_autosomes
+      sparse: true
+  genetic_pcs: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/genotypes/GH/genotype_PCs/gh_cardinal.PCs.eigenvec
+  sample2genotype:
+    path: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/freeze3/eQTL_input/sample2genotype-Bangladeshi.tsv
+    donor_col: RNA
+    genotype_col: Genotype
+  pseudobulk_dir: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/freeze3/pseudobulk/celltype_2/gh-qced-cells
+  celltype_list: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/freeze3/eQTL_input/celltype_2.list
+  singlecell_counts_h5ad: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/core_dataset/freeze3/merged_h5ad/gh-ContaminationFree-noDoublets-annotated-QCed-counts.h5ad
+  singlecell_celltype_col: celltype_2
+  singlecell_donor_col: donor_uid_tpd

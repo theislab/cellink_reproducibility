@@ -1,0 +1,34 @@
+output_dir: "/lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/la17/cellink_analysis/scooby_finetune_pilot/ukb_train_fullcohort5088/checkpoints"
+run_name: "ukb_fullcohort5088_allfixes"
+
+data:
+  rna_plus_path: "/lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/la17/cellink_analysis/scooby_finetune_pilot/ukb_train_fullcohort5088/snapatac_ukb_fullcohort_matched_plus.h5ad"
+  rna_minus_path: "/lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/la17/cellink_analysis/scooby_finetune_pilot/ukb_train_fullcohort5088/snapatac_ukb_fullcohort_matched_minus.h5ad"
+  embedding_path: "/lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/la17/cellink_analysis/scooby_finetune_pilot/ukb_train_fullcohort5088/embedding.pq"
+  neighbors_path: "/lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/la17/cellink_analysis/scooby_finetune_pilot/ukb_train_fullcohort5088/no_neighbors.npz"
+  sequences_path: "/lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/la17/cellink_analysis/scooby_finetune_pilot/reference/sequences_human.bed"
+  genome_path: "/lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/la17/cellink_analysis/qtl_section/results/reference/GRCh38_ensembl110_primary_assembly.fa"
+  test_fold: 7
+  val_fold: 4
+  context_length: 524288
+  shift_augs: [-3, 3]
+  rc_aug: True
+
+model:
+  cell_emb_dim: 16
+  num_tracks: 2
+  pretrained_model: "johahi/borzoi-replicate-0"
+
+training:
+  batch_size: 1
+  lr: 1e-4
+  wd: 1e-6
+  clip_global_norm: 1.0
+  warmup_steps: 1000
+  num_epochs: 40
+  eval_every_n: 256
+  total_weight: 0.2
+  use_transform_borzoi_emb: false
+  mixed_precision: "bf16"
+  gradient_accumulation_steps: 8
+  auto_resume: true

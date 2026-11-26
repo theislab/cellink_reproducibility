@@ -1,0 +1,7 @@
+cohorts: [ukb_european, gh_pakistani, gh_bangladeshi]
+inputs:
+  repro_data: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/la17/cellink_analysis/cellink_reproducibility/data
+  qtl_results: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/la17/cellink_analysis/qtl_section/results
+  hca_inputs: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/la17/cellink_analysis/hca_gwas_inputs
+  hca_results: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/la17/cellink_analysis/hca_gwas_results
+  scooby_pilot: /lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/la17/cellink_analysis/scooby_finetune_pilot
