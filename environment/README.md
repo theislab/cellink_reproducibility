@@ -1,6 +1,6 @@
 # Environment
 
-`environment.yml` installs cellink (`cellink-tools` 0.2.0) and HiData (`hidata` 0.1.0) from PyPI on Python 3.12,
+`environment.yml` installs cellink (`cellink-tools` 0.3.0) and HiData (`hidata` 0.1.0) from PyPI on Python 3.12,
 with every other package pinned.
 
 ```

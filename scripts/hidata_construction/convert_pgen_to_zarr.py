@@ -26,6 +26,8 @@ def main() -> int:
     parser.add_argument("--chunk-samples", type=int, default=4096)
     parser.add_argument("--memory-limit-gb", type=float, default=24.0)
     parser.add_argument("--genotype-encoding", default="2bit", choices=["2bit", "int8"])
+    parser.add_argument("--hard-call-threshold", type=float, default=0.5,
+                        help="Dense strata: call each dosage within this distance of a genotype; 0.5 calls all")
     parser.add_argument("--overwrite", action="store_true")
     args = parser.parse_args()
 
@@ -46,7 +48,7 @@ def main() -> int:
         return 0
 
     print(f"[convert_pgen_to_zarr] cohort={args.cohort} stratum={args.stratum} sparse={sparse} "
-          f"encoding={args.genotype_encoding}")
+          f"encoding={args.genotype_encoding} hard_call_threshold={args.hard_call_threshold}")
     print(f"[convert_pgen_to_zarr] pgen_prefix={pgen_prefix}")
     print(f"[convert_pgen_to_zarr] output={out_path}")
 
@@ -62,6 +64,7 @@ def main() -> int:
         sparse_format="csc",
         return_adata=False,
         genotype_encoding=args.genotype_encoding,
+        hard_call_threshold=None if sparse else args.hard_call_threshold,
     )
     elapsed = time.time() - t0
 
@@ -73,6 +76,7 @@ def main() -> int:
         "stratum": args.stratum,
         "sparse": sparse,
         "genotype_encoding": args.genotype_encoding,
+        "hard_call_threshold": None if sparse else args.hard_call_threshold,
         "pgen_prefix": pgen_prefix,
         "output_zarr": str(out_path),
         "elapsed_seconds": elapsed,

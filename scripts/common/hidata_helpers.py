@@ -5,7 +5,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from cohort_config import QC_MIN_CELLS, genotype_zarr_path, hidata_path, load_cohort, read_celltype_list
+from cohort_config import (
+    DEFAULT_CONFIG_PATH,
+    QC_MIN_CELLS,
+    genotype_zarr_path,
+    hidata_path,
+    load_cohort,
+    read_celltype_list,
+)
 
 _PVAR_COLUMNS = ["CHROM", "POS", "ID", "REF", "ALT", "QUAL", "FILTER", "INFO"]
 
@@ -46,11 +53,13 @@ def celltype_donor_qc(C_obs: pd.DataFrame, cohort: str) -> pd.DataFrame:
     return qc
 
 
-def load_genotype(cohort: str, data_root: str, stratum: str = "common", n_geno_pcs: int = 10):
+def load_genotype(
+    cohort: str, data_root: str, stratum: str = "common", n_geno_pcs: int = 10, config_path: str | Path = DEFAULT_CONFIG_PATH
+):
     """Load and re-key (to donor_id) the genotype AnnData for one cohort; also attaches precomputed genetic PCs to G.obsm["gPCs"]."""
     from cellink.io import read_pgen_zarr
 
-    cohort_cfg = load_cohort(cohort)
+    cohort_cfg = load_cohort(cohort, config_path)
     zarr_path = genotype_zarr_path(cohort, stratum, data_root)
     G = read_pgen_zarr(str(zarr_path))
     G.obs_names = G.obs_names.astype(str)

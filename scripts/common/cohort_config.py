@@ -7,7 +7,7 @@ from pathlib import Path
 import yaml
 
 QTL_SECTION_ROOT = Path(__file__).resolve().parents[2]
-DEFAULT_CONFIG_PATH = QTL_SECTION_ROOT / "configs" / "cohorts.yaml"
+DEFAULT_CONFIG_PATH = QTL_SECTION_ROOT / "scripts" / "hidata_construction" / "configs" / "cohorts.yaml"
 DEFAULT_DATA_ROOT = QTL_SECTION_ROOT / "data"
 DEFAULT_RESULTS_ROOT = QTL_SECTION_ROOT / "results"
 RESTRICTED_IDS_PATH = QTL_SECTION_ROOT / "configs" / "restricted_ids.json"

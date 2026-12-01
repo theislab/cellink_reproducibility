@@ -7,7 +7,7 @@
   `/lustre/scratch124/humgen/projects_v2/cardinal_analysis/analysis/la17/cellink_analysis/cellink_paper_data/data`.
   Every output goes under `data/`. Results made outside the workflow (`config["inputs"][...]`) are read-only inputs.
 - Code: `source env/cellink.sh` activates `$CELLINK_ENV`, an environment built from
-  `environment/environment.yml` with cellink-tools 0.2.0 and hidata 0.1.0 from PyPI; `$PY` is its python.
+  `environment/environment.yml` with cellink-tools 0.3.0 and hidata 0.1.0 from PyPI; `$PY` is its python.
 - API: `hidata.HiData(G=..., C=..., S=None, group_id=...)` holds the genotypes in `hd.G`;
   `hd.sel(G_obs=, G_var=, C_obs=, C_var=, S_obs=)` selects at each level.
   `cellink.io.read_zarr_hd(path, backend, n_threads)` and `hidata.read_zarr_hd(path, var_columns, lazy)` read a store.

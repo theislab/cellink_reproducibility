@@ -113,7 +113,7 @@ def main() -> int:
     t0 = time.time()
 
     print(f"[build_hidata] loading + re-keying genotype (cohort={args.cohort}, stratum={args.stratum})")
-    G = load_genotype(args.cohort, args.data_root, args.stratum)
+    G = load_genotype(args.cohort, args.data_root, args.stratum, config_path=args.config)
 
     print("[build_hidata] loading sample2genotype mapping + genetic PCs")
     s2g = load_sample2genotype(cohort_cfg)

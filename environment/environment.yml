@@ -8,7 +8,7 @@ dependencies:
   - bioconductor-qvalue=2.42.0
   - pip
   - pip:
-    - cellink-tools[tensorqtl,seismic_torch,scdrs,pgen,sclinker]==0.2.0
+    - cellink-tools[tensorqtl,seismic_torch,scdrs,pgen,sclinker]==0.3.0
     - hidata==0.1.0
     - anndata==0.13.4
     - numpy==2.4.6

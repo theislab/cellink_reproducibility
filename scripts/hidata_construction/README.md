@@ -10,7 +10,8 @@ for the three cohorts used in the manuscript (`ukb_european`,
 **`convert_pgen_to_zarr.py`**
 Converts a cohort's PLINK2 PGEN genotypes into an AnnData Zarr v3 store via
 cellink's `cellink.io.stream_pgen_to_zarr`, as 2-bit packed hard calls
-(`--genotype-encoding`). Produces two MAF-stratified variant sets per cohort:
+(`--genotype-encoding`), each imputed dosage called as its nearest genotype
+(`--hard-call-threshold 0.5`; the rare stratum keeps PLINK's hard calls). Produces two MAF-stratified variant sets per cohort:
 "common" (MAF>=1%, used for cis-eQTL mapping and HiData) and "rare"
 (MAC>=1, used for burden/SKAT testing).
 
@@ -44,7 +45,8 @@ paths (genotype PGEN prefixes, genetic PCs, pseudobulk directory,
 sample-to-genotype mapping, celltype list) from `configs/cohorts.yaml`. A
 new cohort only needs a new YAML entry.
 `restricted_ids()` reads cohort identifiers kept out of the repository
-from `configs/restricted_ids.json`.
+from `configs/restricted_ids.json` at the repository root, the one input
+that is not shipped.
 
 **`../common/hidata_helpers.py`**
 - `load_hidata_for_celltype(cohort, celltype, data_root)`: the canonical
